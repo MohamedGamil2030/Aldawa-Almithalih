@@ -1,0 +1,3118 @@
+<!doctype html>
+<html lang="ar" dir="rtl" id="html-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>صيدلية الدواء المثالية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============================================================
+         صيدلية الدواء المثالية – CSS الرئيسي (نسخة محسنة)
+         ألوان اللوجو: أزرق #1B3FAB، أصفر #F5C518، سماوي #3BB8E8، أخضر #7DC72E
+      ============================================================ */
+
+      /* ── 1. CSS VARIABLES – المتغيرات الأساسية ── */
+      :root {
+        /* ألوان مستخرجة من اللوجو */
+        --primary: #1a3a8f;
+        --primary-light: #2855c8;
+        --primary-pale: #e8eeff;
+        --primary-dark: #0f2460;
+        --accent: #f5c518;
+        --accent-dark: #d4a900;
+        --sky: #3bb8e8;
+        --leaf: #7dc72e;
+        --white: #ffffff;
+        --gray-bg: #f0f4ff;
+        --gray-light: #e2e8ff;
+        --gray-mid: #8a9bc4;
+        --text: #0f1d4a;
+        --text-light: #5a6a99;
+        --whatsapp: #25d366;
+        --whatsapp-dark: #128c7e;
+
+        /* الحدود والظلال */
+        --radius-sm: 8px;
+        --radius-md: 14px;
+        --radius-lg: 22px;
+        --radius-pill: 999px;
+        --shadow-sm: 0 2px 10px rgba(26, 58, 143, 0.1);
+        --shadow-md: 0 6px 28px rgba(26, 58, 143, 0.14);
+        --shadow-lg: 0 14px 44px rgba(26, 58, 143, 0.18);
+        --transition: 0.25s ease;
+        --font-ar: "Cairo", sans-serif;
+        --font-en: "Inter", sans-serif;
+        --font: var(--font-ar);
+        --container: 1200px;
+      }
+
+      html[lang="en"] {
+        --font: var(--font-en);
+      }
+
+      /* ── 2. RESET & BASE ── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      body {
+        font-family: var(--font);
+        color: var(--text);
+        background: var(--white);
+        direction: rtl;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      html[lang="en"] body {
+        direction: ltr;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      ul {
+        list-style: none;
+      }
+
+      /* ── 3. UTILITIES ── */
+      .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .section {
+        padding: 80px 0;
+      }
+      .section--gray {
+        background: var(--gray-bg);
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 52px;
+      }
+      .section-label {
+        display: inline-block;
+        background: var(--primary-pale);
+        color: var(--primary);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 4px 14px;
+        border-radius: var(--radius-pill);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .section-title {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        font-weight: 900;
+        color: var(--text);
+        line-height: 1.3;
+        margin-bottom: 12px;
+      }
+      .section-desc {
+        color: var(--text-light);
+        font-size: 0.95rem;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .mt-1 {
+        margin-top: 1rem;
+      }
+      .mt-3 {
+        margin-top: 3rem;
+      }
+
+      /* ── 4. BUTTONS ── */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 26px;
+        border-radius: var(--radius-pill);
+        font-family: var(--font);
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all var(--transition);
+        white-space: nowrap;
+      }
+      .btn--primary {
+        background: var(--primary);
+        color: var(--white);
+        border-color: var(--primary);
+      }
+      .btn--primary:hover {
+        background: var(--primary-dark);
+        border-color: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(26, 58, 143, 0.35);
+      }
+      .btn--accent {
+        background: var(--accent);
+        color: var(--primary-dark);
+        border-color: var(--accent);
+      }
+      .btn--accent:hover {
+        background: var(--accent-dark);
+        border-color: var(--accent-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(245, 197, 24, 0.4);
+      }
+      .btn--outline {
+        background: transparent;
+        color: var(--primary);
+        border-color: var(--primary);
+      }
+      .btn--outline:hover {
+        background: var(--primary);
+        color: var(--white);
+        transform: translateY(-2px);
+      }
+      .btn--whatsapp {
+        background: var(--whatsapp);
+        color: var(--white);
+        border-color: var(--whatsapp);
+      }
+      .btn--whatsapp:hover {
+        background: var(--whatsapp-dark);
+        border-color: var(--whatsapp-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+      }
+      .btn--whatsapp img {
+        width: 18px;
+        height: 18px;
+      }
+      .btn--lg {
+        padding: 14px 34px;
+        font-size: 1rem;
+      }
+      .btn--sm {
+        padding: 8px 18px;
+        font-size: 0.82rem;
+      }
+
+      /* ── LANGUAGE BUTTON ── */
+      .lang-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 16px;
+        border-radius: var(--radius-pill);
+        font-family: var(--font);
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        border: 2px solid var(--accent);
+        background: transparent;
+        color: var(--accent);
+        transition: all var(--transition);
+        flex-shrink: 0;
+      }
+      .lang-btn:hover {
+        background: var(--accent);
+        color: var(--primary-dark);
+        transform: translateY(-1px);
+      }
+      .lang-btn__globe {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--primary-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+      .lang-btn:hover .lang-btn__globe {
+        background: var(--primary);
+        color: var(--white);
+      }
+
+      /* ── 5. HEADER ── */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: var(--primary);
+        box-shadow: 0 2px 16px rgba(15, 36, 96, 0.3);
+      }
+      .header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        height: 76px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .logo__img {
+        height: 56px;
+        width: 56px;
+        object-fit: contain;
+        border-radius: 10px;
+        background: var(--white);
+        padding: 4px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      }
+      .logo__text {
+        color: var(--white);
+        font-size: 1.1rem;
+        font-weight: 900;
+        line-height: 1.2;
+      }
+      .logo__text span {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 400;
+        color: var(--sky);
+        letter-spacing: 0.04em;
+      }
+      .nav {
+        display: flex;
+        gap: 4px;
+      }
+      .nav__link {
+        padding: 8px 14px;
+        border-radius: var(--radius-pill);
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.75);
+        transition: all var(--transition);
+      }
+      .nav__link:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--white);
+      }
+      .header__actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* ── 6. HERO (صورة خلفية محسنة) ── */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 88vh;
+        display: flex;
+        align-items: center;
+      }
+      .hero__bg {
+        position: absolute;
+        inset: 0;
+        /* IMPORTANT: استبدل رابط الصورة أدناه برابط الصورة الفعلي لديك */
+        background-image: url("https://i.postimg.cc/K87mbmyc/2932531e-2b83-4ae5-9ac0-a55d7963777a.jpg");
+        background-size: cover;
+        background-position: center top;
+        z-index: 0;
+      }
+      .hero__overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(15, 36, 96, 0.88) 0%,
+          rgba(26, 58, 143, 0.75) 50%,
+          rgba(26, 58, 143, 0.45) 100%
+        );
+        z-index: 1;
+      }
+      .hero__content {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        padding: 80px 20px;
+        max-width: 680px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .hero__badge {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(245, 197, 24, 0.15);
+        border: 1.5px solid var(--accent);
+        color: var(--accent);
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 6px 18px;
+        border-radius: var(--radius-pill);
+        margin-bottom: 20px;
+        gap: 6px;
+        backdrop-filter: blur(4px);
+      }
+      .hero__title {
+        font-size: clamp(2rem, 4.5vw, 3.4rem);
+        font-weight: 900;
+        line-height: 1.2;
+        color: var(--white);
+        margin-bottom: 18px;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      }
+      .hero__title span {
+        color: var(--accent);
+      }
+      .hero__subtitle {
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 1.05rem;
+        max-width: 520px;
+        margin: 0 auto 30px;
+      }
+      .hero__cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 40px;
+      }
+      .hero__stats {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: var(--radius-lg);
+        padding: 18px 28px;
+        backdrop-filter: blur(6px);
+      }
+      .stat strong {
+        display: block;
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: var(--accent);
+      }
+      .stat span {
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .stat__divider {
+        width: 1px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* ── 7. SERVICES ── */
+      .services__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+      }
+      .service-card {
+        background: var(--white);
+        border-radius: var(--radius-md);
+        padding: 32px 24px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--gray-light);
+        transition: all var(--transition);
+        text-align: center;
+        border-top: 3px solid var(--primary);
+      }
+      .service-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-md);
+      }
+      .service-card__icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        font-size: 1.7rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 18px;
+      }
+      .service-card__icon--blue {
+        background: #e3eeff;
+      }
+      .service-card__icon--yellow {
+        background: #fff8e1;
+      }
+      .service-card__icon--sky {
+        background: #e0f6ff;
+      }
+      .service-card__icon--green {
+        background: #f0fae3;
+      }
+      .service-card__title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--primary);
+      }
+      .service-card__desc {
+        font-size: 0.88rem;
+        color: var(--text-light);
+      }
+
+      /* ── 8. PRODUCTS ── */
+      .products__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 24px;
+      }
+      .product-card {
+        background: var(--white);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--gray-light);
+        transition: all var(--transition);
+      }
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+      }
+      .product-card__img-wrap {
+        position: relative;
+        overflow: hidden;
+        height: 200px;
+        background: #f0f4ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .product-card__img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .product-card:hover .product-card__img-wrap img {
+        transform: scale(1.06);
+      }
+      .product-card__badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+      }
+      html[lang="en"] .product-card__badge {
+        right: auto;
+        left: 12px;
+      }
+      .product-card__body {
+        padding: 16px 18px 18px;
+      }
+      .product-card__body h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: var(--primary);
+      }
+      .product-card__body p {
+        font-size: 0.83rem;
+        color: var(--text-light);
+        margin-bottom: 14px;
+      }
+
+      /* ── 9. BRANCHES – قسم الفروع ── */
+      .branches {
+        background: var(--primary);
+      }
+      .branches .section-label {
+        background: rgba(245, 197, 24, 0.15);
+        color: var(--accent);
+      }
+      .branches .section-title {
+        color: var(--white);
+      }
+      .branches .section-desc {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .branches__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 24px;
+      }
+      .branch-card {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: var(--radius-md);
+        padding: 28px 24px;
+        transition: all var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+      .branch-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--accent);
+        border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      }
+      html[lang="en"] .branch-card::before {
+        right: auto;
+        left: 0;
+        border-radius: var(--radius-md) 0 0 var(--radius-md);
+      }
+      .branch-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+      }
+      .branch-card__num {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: rgba(245, 197, 24, 0.15);
+        line-height: 1;
+        margin-bottom: 4px;
+        position: absolute;
+        top: 16px;
+        left: 20px;
+      }
+      html[lang="en"] .branch-card__num {
+        left: auto;
+        right: 20px;
+      }
+      .branch-card__name {
+        font-size: 1.15rem;
+        font-weight: 900;
+        color: var(--accent);
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .branch-info {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .branch-info__item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 0.9rem;
+      }
+      .branch-info__icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(245, 197, 24, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+      .branch-info__item a {
+        color: rgba(255, 255, 255, 0.82);
+        font-weight: 600;
+        transition: color var(--transition);
+      }
+      .branch-info__item a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+      .branch-info__item--phone .branch-info__icon {
+        background: rgba(59, 184, 232, 0.15);
+      }
+      .branch-card__actions {
+        margin-top: 20px;
+        display: flex;
+        gap: 8px;
+      }
+
+      /* ── 10. PRESCRIPTION ── */
+      .prescription {
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark) 0%,
+          var(--primary) 60%,
+          var(--primary-light) 100%
+        );
+        color: var(--white);
+      }
+      .prescription__inner {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+        flex-wrap: wrap;
+      }
+      .prescription__text {
+        flex: 1;
+        min-width: 280px;
+      }
+      .prescription__text .section-label {
+        background: rgba(245, 197, 24, 0.15);
+        color: var(--accent);
+      }
+      .prescription__text .section-title {
+        color: var(--white);
+      }
+      .prescription__text .section-desc {
+        color: rgba(255, 255, 255, 0.8);
+        max-width: none;
+        text-align: right;
+      }
+      html[lang="en"] .prescription__text .section-desc {
+        text-align: left;
+      }
+      .prescription__steps {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 24px;
+      }
+      .prescription__steps li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+      .prescription__steps li span:first-child {
+        background: rgba(245, 197, 24, 0.2);
+        border: 1.5px solid var(--accent);
+        color: var(--accent);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+      .prescription__upload-box {
+        flex: 1;
+        min-width: 280px;
+      }
+      .upload-area {
+        background: rgba(255, 255, 255, 0.08);
+        border: 2px dashed rgba(255, 255, 255, 0.4);
+        border-radius: var(--radius-lg);
+        padding: 40px 30px;
+        text-align: center;
+        transition: all var(--transition);
+      }
+      .upload-area:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: var(--accent);
+      }
+      .upload-area__icon {
+        font-size: 3rem;
+        margin-bottom: 14px;
+      }
+      .upload-area__title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--white);
+      }
+      .upload-area__sub {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85rem;
+        margin-bottom: 14px;
+      }
+      .upload-area__note {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 12px;
+      }
+
+      /* ── 11. WHY US ── */
+      .why-us__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+      }
+      .why-card {
+        background: var(--white);
+        border-radius: var(--radius-md);
+        padding: 32px 24px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--gray-light);
+        transition: all var(--transition);
+      }
+      .why-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+      }
+      .why-card__num {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: var(--gray-light);
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .why-card__icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+      .why-card h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--primary);
+      }
+      .why-card p {
+        font-size: 0.87rem;
+        color: var(--text-light);
+      }
+
+      /* ── 12. TABS ── */
+      .tab-input {
+        display: none;
+      }
+      .tabs__labels {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+      .tabs__labels label {
+        padding: 10px 22px;
+        border-radius: var(--radius-pill);
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+        background: var(--white);
+        border: 2px solid var(--gray-light);
+        color: var(--text-light);
+        transition: all var(--transition);
+      }
+      .tabs__labels label:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+      .tab-content {
+        display: none;
+      }
+      #tab-drugs:checked ~ .tabs__labels label[for="tab-drugs"],
+      #tab-supplements:checked ~ .tabs__labels label[for="tab-supplements"],
+      #tab-skin:checked ~ .tabs__labels label[for="tab-skin"],
+      #tab-medical:checked ~ .tabs__labels label[for="tab-medical"] {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: var(--white);
+      }
+      #tab-drugs:checked ~ #content-drugs,
+      #tab-supplements:checked ~ #content-supplements,
+      #tab-skin:checked ~ #content-skin,
+      #tab-medical:checked ~ #content-medical {
+        display: block;
+      }
+
+      /* ── 13. ABOUT ── */
+      .about__inner {
+        display: flex;
+        gap: 60px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .about__image {
+        flex: 1;
+        min-width: 280px;
+        position: relative;
+      }
+      .about__image img {
+        border-radius: var(--radius-lg);
+        width: 100%;
+        height: 460px;
+        object-fit: cover;
+        box-shadow: var(--shadow-lg);
+      }
+      .about__badge {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        background: var(--primary);
+        color: var(--white);
+        border-radius: var(--radius-md);
+        padding: 18px 24px;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        border: 3px solid var(--accent);
+      }
+      html[lang="en"] .about__badge {
+        right: auto;
+        left: -20px;
+      }
+      .about__badge strong {
+        display: block;
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--accent);
+      }
+      .about__badge span {
+        font-size: 0.8rem;
+        opacity: 0.85;
+      }
+      .about__content {
+        flex: 1;
+        min-width: 280px;
+      }
+      .about__content .section-title {
+        text-align: right;
+      }
+      html[lang="en"] .about__content .section-title {
+        text-align: left;
+      }
+      .about__content p {
+        color: var(--text-light);
+        margin-bottom: 14px;
+        font-size: 0.93rem;
+      }
+      .about__values {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .value-item {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .value-item__icon {
+        font-size: 1.6rem;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+      .value-item strong {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: var(--primary);
+      }
+      .value-item p {
+        color: var(--text-light);
+        font-size: 0.88rem;
+        margin: 0;
+      }
+
+      /* ── 14. CONTACT ── */
+      .contact__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: start;
+      }
+      .contact-item {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin-bottom: 22px;
+      }
+      .contact-item__icon {
+        font-size: 1.5rem;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .contact-item strong {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 2px;
+        font-size: 0.9rem;
+        color: var(--primary);
+      }
+      .contact-item p,
+      .contact-item a {
+        color: var(--text-light);
+        font-size: 0.88rem;
+      }
+      .contact-item a:hover {
+        color: var(--primary);
+        text-decoration: underline;
+      }
+      .contact__cta-btns {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .contact__form-wrap {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        padding: 36px;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--gray-light);
+      }
+      .contact__form-wrap h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 24px;
+        color: var(--primary);
+      }
+      .form-group {
+        margin-bottom: 18px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--text);
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid var(--gray-light);
+        border-radius: var(--radius-sm);
+        font-family: var(--font);
+        font-size: 0.9rem;
+        color: var(--text);
+        background: var(--gray-bg);
+        transition: all var(--transition);
+        outline: none;
+        direction: rtl;
+      }
+      html[lang="en"] .form-group input,
+      html[lang="en"] .form-group textarea {
+        direction: ltr;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: var(--primary);
+        background: var(--white);
+      }
+
+      /* ── 15. FOOTER ── */
+      .footer {
+        background: var(--primary-dark);
+        color: rgba(255, 255, 255, 0.75);
+        padding-top: 60px;
+      }
+      .footer__top-bar {
+        background: var(--accent);
+        padding: 10px 0;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+      }
+      .footer__inner {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 40px;
+        padding-bottom: 50px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .footer__brand p {
+        font-size: 0.87rem;
+        margin-top: 14px;
+        max-width: 280px;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .footer__logo-img {
+        height: 64px;
+        width: 64px;
+        object-fit: contain;
+        background: var(--white);
+        border-radius: 10px;
+        padding: 6px;
+        margin-bottom: 12px;
+      }
+      .footer__links h4,
+      .footer__services h4,
+      .footer__contact h4 {
+        color: var(--accent);
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .footer__links a,
+      .footer__services a,
+      .footer__contact a {
+        display: block;
+        font-size: 0.87rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 10px;
+        transition: color var(--transition);
+      }
+      .footer__links a:hover,
+      .footer__services a:hover,
+      .footer__contact a:hover {
+        color: var(--accent);
+      }
+      .footer__bottom {
+        text-align: center;
+        padding: 18px 0;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* ── 16. FLOATING BUTTONS ── */
+      .floating-whatsapp {
+        position: fixed;
+        bottom: 28px;
+        left: 28px;
+        z-index: 9999;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: var(--whatsapp);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.55);
+        transition: all var(--transition);
+      }
+      html[lang="en"] .floating-whatsapp {
+        left: auto;
+        right: 28px;
+      }
+      .floating-whatsapp img {
+        width: 30px;
+        height: 30px;
+      }
+      .floating-whatsapp:hover {
+        transform: scale(1.12);
+        box-shadow: 0 6px 28px rgba(37, 211, 102, 0.7);
+      }
+      .floating-whatsapp__tooltip {
+        position: absolute;
+        left: 70px;
+        background: #333;
+        color: var(--white);
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: var(--radius-sm);
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--transition);
+      }
+      html[lang="en"] .floating-whatsapp__tooltip {
+        left: auto;
+        right: 70px;
+      }
+      .floating-whatsapp:hover .floating-whatsapp__tooltip {
+        opacity: 1;
+      }
+
+      /* ── 17. ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero__content > * {
+        animation: fadeUp 0.6s ease both;
+      }
+      .hero__badge {
+        animation-delay: 0.05s;
+      }
+      .hero__title {
+        animation-delay: 0.15s;
+      }
+      .hero__subtitle {
+        animation-delay: 0.25s;
+      }
+      .hero__cta {
+        animation-delay: 0.35s;
+      }
+      .hero__stats {
+        animation-delay: 0.45s;
+      }
+
+      /* ── 18. RESPONSIVE ── */
+      @media (max-width: 992px) {
+        .contact__grid {
+          grid-template-columns: 1fr;
+        }
+        .footer__inner {
+          grid-template-columns: 1fr 1fr;
+        }
+        .about__badge {
+          right: 0;
+          bottom: -10px;
+        }
+        html[lang="en"] .about__badge {
+          right: auto;
+          left: 0;
+        }
+      }
+      @media (max-width: 640px) {
+        .header__inner {
+          flex-wrap: wrap;
+          height: auto;
+          padding: 12px 16px;
+          gap: 8px;
+        }
+        .nav {
+          display: none;
+        }
+        .section {
+          padding: 52px 0;
+        }
+        .services__grid,
+        .why-us__grid,
+        .branches__grid {
+          grid-template-columns: 1fr;
+        }
+        .products__grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer__inner {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .prescription__inner,
+        .about__inner {
+          flex-direction: column;
+          gap: 32px;
+        }
+        .about__image img {
+          height: 280px;
+        }
+        .contact__form-wrap {
+          padding: 24px;
+        }
+        .tabs__labels label {
+          padding: 8px 14px;
+          font-size: 0.8rem;
+        }
+      }
+      @media (max-width: 420px) {
+        .products__grid {
+          grid-template-columns: 1fr;
+        }
+        .hero__cta {
+          flex-direction: column;
+        }
+        .btn--lg {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+      /* ── 19. UPLOAD PREVIEW & EXTRA ENHANCEMENTS ── */
+
+      /* تأثير النقر على الأزرار – Button Active Press Effect */
+      .btn:active {
+        transform: translateY(1px) scale(0.98);
+        box-shadow: none !important;
+      }
+
+      /* حالة hover محسّنة للزر المختار */
+      #chooseImgBtn:hover {
+        background: var(--accent-dark);
+        border-color: var(--accent-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(245, 197, 24, 0.4);
+      }
+
+      /* منطقة رفع الروشتة – Drag Active State */
+      .upload-area.drag-active {
+        border-color: var(--accent) !important;
+        background: rgba(255, 255, 255, 0.18) !important;
+      }
+
+      /* تحسين Responsive إضافي لقسم الروشتة */
+      @media (max-width: 768px) {
+        .prescription__upload-box {
+          min-width: 100%;
+        }
+        .upload-area {
+          padding: 28px 18px;
+        }
+        #previewImg {
+          max-height: 160px !important;
+        }
+      }
+
+      /* تحسين الـ Contact Form على الشاشات الصغيرة */
+      @media (max-width: 480px) {
+        .contact__cta-btns .btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .contact__cta-btns {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <a href="#home" class="logo">
+          <!-- استبدل هذا الرابط برابط شعارك الفعلي -->
+          <img
+            src="https://res-console.cloudinary.com/dryw5xheh/thumbnails/transform/v1/image/upload/Y19maWxsLGhfMjAwLHdfMjAw/v1/MjA1NDhkMzYtY2I0MS00NjI5LWIxZDAtN2Y2ZmE3NGEwN2MzX3VibnJ2Ng==/template_primary"
+            alt="لوجو الدواء المثالية"
+            class="logo__img"
+          />
+          <div class="logo__text">
+            الدواء المثالية
+            <span
+              data-ar="مجموعة صيدليات متكاملة"
+              data-en="Integrated Pharmacy Group"
+              >مجموعة صيدليات متكاملة</span
+            >
+          </div>
+        </a>
+        <nav class="nav">
+          <a href="#home" class="nav__link" data-ar="الرئيسية" data-en="Home"
+            >الرئيسية</a
+          >
+          <a
+            href="#branches"
+            class="nav__link"
+            data-ar="فروعنا"
+            data-en="Branches"
+            >فروعنا</a
+          >
+          <a
+            href="#products"
+            class="nav__link"
+            data-ar="المنتجات"
+            data-en="Products"
+            >المنتجات</a
+          >
+          <a href="#about" class="nav__link" data-ar="من نحن" data-en="About Us"
+            >من نحن</a
+          >
+          <a
+            href="#contact"
+            class="nav__link"
+            data-ar="تواصل معنا"
+            data-en="Contact"
+            >تواصل معنا</a
+          >
+        </nav>
+        <div class="header__actions">
+          <button class="lang-btn" id="langToggle" onclick="toggleLang()">
+            <span class="lang-btn__globe" id="langGlobe">EN</span>
+            <span class="lang-btn__label" id="langLabel">English</span>
+          </button>
+          <a
+            href="https://wa.me/966544013609"
+            target="_blank"
+            class="btn btn--accent btn--sm"
+            data-ar="اطلب الآن"
+            data-en="Order Now"
+            >اطلب الآن</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero__bg"></div>
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <p
+          class="hero__badge"
+          data-ar="🏥 مجموعة صيدليات الدواء المثالية"
+          data-en="🏥 Al-Dawa Al-Mithaliya Pharmacy Group"
+        >
+          🏥 مجموعة صيدليات الدواء المثالية
+        </p>
+        <h1
+          class="hero__title"
+          data-ar="صحتك <span>أولويتنا</span><br/>خدمة متميزة في كل فرع"
+          data-en="Your Health is <span>Our Priority</span><br/>Exceptional Service at Every Branch"
+        >
+          صحتك <span>أولويتنا</span><br />خدمة متميزة في كل فرع
+        </h1>
+        <p
+          class="hero__subtitle"
+          data-ar="نوفر لك أفضل الأدوية والمكملات الغذائية بأسعار مناسبة مع خدمة توصيل فورية – 6 فروع في خدمتك على مدار 24 ساعة."
+          data-en="We provide the best medicines and health supplements at competitive prices with instant delivery – 6 branches serving you 24/7."
+        >
+          نوفر لك أفضل الأدوية والمكملات الغذائية بأسعار مناسبة مع خدمة توصيل
+          فورية – 6 فروع في خدمتك على مدار 24 ساعة.
+        </p>
+        <div class="hero__cta">
+          <a
+            href="https://wa.me/966544013609"
+            target="_blank"
+            class="btn btn--whatsapp btn--lg"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+              alt="واتساب"
+              class="btn__icon"
+            />
+            <span data-ar="تواصل عبر واتساب" data-en="Contact via WhatsApp"
+              >تواصل عبر واتساب</span
+            >
+          </a>
+          <a
+            href="#branches"
+            class="btn btn--accent btn--lg"
+            data-ar="فروعنا"
+            data-en="Our Branches"
+            >فروعنا</a
+          >
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <strong>6</strong
+            ><span data-ar="فروع متخصصة" data-en="Specialized Branches"
+              >فروع متخصصة</span
+            >
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <strong>+7</strong
+            ><span data-ar="سنوات خبرة" data-en="Years Experience"
+              >سنوات خبرة</span
+            >
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <strong>+5000</strong
+            ><span data-ar="عميل راضٍ" data-en="Satisfied Clients"
+              >عميل راضٍ</span
+            >
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <strong>24/7</strong
+            ><span data-ar="خدمة مستمرة" data-en="Non-stop Service"
+              >خدمة مستمرة</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label" data-ar="ما نقدمه" data-en="What We Offer">
+            ما نقدمه
+          </p>
+          <h2
+            class="section-title"
+            data-ar="خدماتنا المتميزة"
+            data-en="Our Premium Services"
+          >
+            خدماتنا المتميزة
+          </h2>
+          <p
+            class="section-desc"
+            data-ar="نسعى دائماً لتقديم خدمة صحية شاملة لكل أفراد العائلة"
+            data-en="We always strive to provide comprehensive health service for all family members"
+          >
+            نسعى دائماً لتقديم خدمة صحية شاملة لكل أفراد العائلة
+          </p>
+        </div>
+        <div class="services__grid">
+          <div class="service-card">
+            <div class="service-card__icon service-card__icon--blue">💊</div>
+            <h3
+              class="service-card__title"
+              data-ar="صرف روشتات"
+              data-en="Prescription Dispensing"
+            >
+              صرف روشتات
+            </h3>
+            <p
+              class="service-card__desc"
+              data-ar="نصرف جميع الروشتات الطبية بدقة واحترافية عالية مع متابعة صيدلانية."
+              data-en="We dispense all medical prescriptions with high accuracy and professionalism."
+            >
+              نصرف جميع الروشتات الطبية بدقة واحترافية عالية مع متابعة صيدلانية.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-card__icon service-card__icon--yellow">🚚</div>
+            <h3
+              class="service-card__title"
+              data-ar="توصيل للمنازل"
+              data-en="Home Delivery"
+            >
+              توصيل للمنازل
+            </h3>
+            <p
+              class="service-card__desc"
+              data-ar="توصيل سريع لباب منزلك خلال ساعات قليلة في جميع أنحاء المنطقة."
+              data-en="Fast delivery to your doorstep within hours across the entire area."
+            >
+              توصيل سريع لباب منزلك خلال ساعات قليلة في جميع أنحاء المنطقة.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-card__icon service-card__icon--sky">❤️</div>
+            <h3
+              class="service-card__title"
+              data-ar="قياس ضغط وسكر"
+              data-en="BP & Sugar Testing"
+            >
+              قياس ضغط وسكر
+            </h3>
+            <p
+              class="service-card__desc"
+              data-ar="خدمة قياس ضغط الدم ومستوى السكر مجاناً في جميع فروعنا."
+              data-en="Free blood pressure and blood sugar measurement at all our branches."
+            >
+              خدمة قياس ضغط الدم ومستوى السكر مجاناً في جميع فروعنا.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-card__icon service-card__icon--green">🧑‍⚕️</div>
+            <h3
+              class="service-card__title"
+              data-ar="استشارة صيدلي"
+              data-en="Pharmacist Consultation"
+            >
+              استشارة صيدلي
+            </h3>
+            <p
+              class="service-card__desc"
+              data-ar="فريق صيادلة متخصصين جاهزون للإجابة عن استفساراتك الصحية."
+              data-en="A team of specialized pharmacists ready to answer your health questions."
+            >
+              فريق صيادلة متخصصين جاهزون للإجابة عن استفساراتك الصحية.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Branches Section -->
+    <section class="branches section" id="branches">
+      <div class="container">
+        <div class="section-header">
+          <p
+            class="section-label"
+            data-ar="نحن قريبون منك"
+            data-en="We Are Near You"
+          >
+            نحن قريبون منك
+          </p>
+          <h2 class="section-title" data-ar="فروعنا" data-en="Our Branches">
+            فروعنا
+          </h2>
+          <p
+            class="section-desc"
+            data-ar="6 فروع تخدمك في أفضل المواقع – اختر الفرع الأقرب إليك"
+            data-en="6 branches serving you at the best locations – choose the nearest one"
+          >
+            6 فروع تخدمك في أفضل المواقع – اختر الفرع الأقرب إليك
+          </p>
+        </div>
+        <div class="branches__grid">
+          <!-- فرع 1: التميز -->
+          <div class="branch-card">
+            <div class="branch-card__num">01</div>
+            <div
+              class="branch-card__name"
+              data-ar="🏪 فرع التميز"
+              data-en="🏪 Al-Tamayuz Branch"
+            >
+              🏪 فرع التميز
+            </div>
+            <div class="branch-info">
+              <div class="branch-info__item">
+                <div class="branch-info__icon">📍</div>
+                <span
+                  data-ar="مستوصف التميز جبل النور"
+                  data-en="Al-Tamayuz clinic jabel al nour"
+                  >مستوصف التميز جبل النور</span
+                >
+              </div>
+              <div class="branch-info__item branch-info__item--phone">
+                <div class="branch-info__icon">📞</div>
+                <a href="tel:+966544013609">0544013609</a>
+              </div>
+            </div>
+            <div class="branch-card__actions">
+              <a
+                href="tel:+966544013609"
+                class="btn btn--accent btn--sm"
+                data-ar="اتصل"
+                data-en="Call"
+                >اتصل</a
+              ><a
+                href="https://wa.me/966544013609"
+                target="_blank"
+                class="btn btn--whatsapp btn--sm"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                  alt="WA"
+                  style="width: 14px; height: 14px"
+                /><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a
+              >
+            </div>
+          </div>
+          <!-- فرع 2: كونكورد -->
+          <div class="branch-card">
+            <div class="branch-card__num">02</div>
+            <div
+              class="branch-card__name"
+              data-ar="🏪 فرع كونكورد"
+              data-en="🏪 Concord Branch"
+            >
+              🏪 فرع كونكورد
+            </div>
+            <div class="branch-info">
+              <div class="branch-info__item">
+                <div class="branch-info__icon">📍</div>
+                <span
+                  data-ar="فندق كونكورد العزيزية"
+                  data-en="Concord al aziziyah hotel"
+                  >فندق كونكورد العزيزية</span
+                >
+              </div>
+              <div class="branch-info__item branch-info__item--phone">
+                <div class="branch-info__icon">📞</div>
+                <a href="tel:+966564337279">0564337279</a>
+              </div>
+            </div>
+            <div class="branch-card__actions">
+              <a
+                href="tel:+966564337279"
+                class="btn btn--accent btn--sm"
+                data-ar="اتصل"
+                data-en="Call"
+                >اتصل</a
+              ><a
+                href="https://wa.me/966564337279"
+                target="_blank"
+                class="btn btn--whatsapp btn--sm"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                  alt="WA"
+                  style="width: 14px; height: 14px"
+                /><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a
+              >
+            </div>
+          </div>
+          <!-- فرع 3: الفقيه -->
+          <div class="branch-card">
+            <div class="branch-card__num">03</div>
+            <div
+              class="branch-card__name"
+              data-ar="🏪 فرع الفقيه"
+              data-en="🏪 Al-Faqih Branch"
+            >
+              🏪 فرع الفقيه
+            </div>
+            <div class="branch-info">
+              <div class="branch-info__item">
+                <div class="branch-info__icon">📍</div>
+                <span
+                  data-ar="حي العزيزيةالشمالية"
+                  data-en="Al-Aziziyah north District"
+                  >حي العزيزية الشمالية</span
+                >
+              </div>
+              <div class="branch-info__item branch-info__item--phone">
+                <div class="branch-info__icon">📞</div>
+                <a href="tel:+966544014808">0544014808</a>
+              </div>
+            </div>
+            <div class="branch-card__actions">
+              <a
+                href="tel:+966544014808"
+                class="btn btn--accent btn--sm"
+                data-ar="اتصل"
+                data-en="Call"
+                >اتصل</a
+              ><a
+                href="https://wa.me/966544014808"
+                target="_blank"
+                class="btn btn--whatsapp btn--sm"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                  alt="WA"
+                  style="width: 14px; height: 14px"
+                /><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a
+              >
+            </div>
+          </div>
+          <!-- فرع 4: جبل النور -->
+          <div class="branch-card">
+            <div class="branch-card__num">04</div>
+            <div
+              class="branch-card__name"
+              data-ar="🏪 فرع جبل النور"
+              data-en="🏪 Al-Arba'een Branch"
+            >
+              🏪 فرع جبل النور
+            </div>
+            <div class="branch-info">
+              <div class="branch-info__item">
+                <div class="branch-info__icon">📍</div>
+                <span data-ar="حي جبل النور" data-en="jabal alnour District"
+                  >حي جبل النور</span
+                >
+              </div>
+              <div class="branch-info__item branch-info__item--phone">
+                <div class="branch-info__icon">📞</div>
+                <a href="tel:+966565721335">0565721335</a>
+              </div>
+            </div>
+            <div class="branch-card__actions">
+              <a
+                href="tel:+966565721335"
+                class="btn btn--accent btn--sm"
+                data-ar="اتصل"
+                data-en="Call"
+                >اتصل</a
+              ><a
+                href="https://wa.me/966565721335"
+                target="_blank"
+                class="btn btn--whatsapp btn--sm"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                  alt="WA"
+                  style="width: 14px; height: 14px"
+                /><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a
+              >
+            </div>
+          </div>
+          <!-- فرع 5: الزهراء -->
+          <div class="branch-card">
+            <div class="branch-card__num">05</div>
+            <div
+              class="branch-card__name"
+              data-ar="🏪 فرع الزهراء"
+              data-en="🏪 Al-Zahra Branch"
+            >
+              🏪 فرع الزهراء
+            </div>
+            <div class="branch-info">
+              <div class="branch-info__item">
+                <div class="branch-info__icon">📍</div>
+                <span data-ar="حي المنصور" data-en="Al-mansour District"
+                  >حي المنصور</span
+                >
+              </div>
+              <div class="branch-info__item branch-info__item--phone">
+                <div class="branch-info__icon">📞</div>
+                <span
+                  style="color: rgba(255, 255, 255, 0.5); font-size: 0.82rem"
+                  data-ar="قريباً"
+                  data-en="Coming Soon"
+                  >قريباً</span
+                >
+              </div>
+            </div>
+            <div class="branch-card__actions">
+              <a
+                href="https://wa.me/966544013609"
+                target="_blank"
+                class="btn btn--whatsapp btn--sm"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                  alt="WA"
+                  style="width: 14px; height: 14px"
+                /><span data-ar="تواصل معنا" data-en="Contact Us"
+                  >تواصل معنا</span
+                ></a
+              >
+            </div>
+          </div>
+          <!-- فرع 6: العزيزية -->
+          <div class="branch-card">
+            <div class="branch-card__num">06</div>
+            <div
+              class="branch-card__name"
+              data-ar="🏪 فرع العزيزية"
+              data-en="🏪 Al-Aziziyah Branch"
+            >
+              🏪 فرع العزيزية
+            </div>
+            <div class="branch-info">
+              <div class="branch-info__item">
+                <div class="branch-info__icon">📍</div>
+                <span
+                  data-ar="حي العزيزية الجنوبية"
+                  data-en="Al-Aziziyah south District"
+                  >حي العزيزية الجنوبية</span
+                >
+              </div>
+              <div class="branch-info__item branch-info__item--phone">
+                <div class="branch-info__icon">📞</div>
+                <a href="tel:+966544581692">0544581692</a>
+              </div>
+            </div>
+            <div class="branch-card__actions">
+              <a
+                href="tel:+966544581692"
+                class="btn btn--accent btn--sm"
+                data-ar="اتصل"
+                data-en="Call"
+                >اتصل</a
+              ><a
+                href="https://wa.me/966544581692"
+                target="_blank"
+                class="btn btn--whatsapp btn--sm"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                  alt="WA"
+                  style="width: 14px; height: 14px"
+                /><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured section section--gray" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <p
+            class="section-label"
+            data-ar="الأكثر طلباً"
+            data-en="Best Sellers"
+          >
+            الأكثر طلباً
+          </p>
+          <h2
+            class="section-title"
+            data-ar="منتجات مميزة"
+            data-en="Featured Products"
+          >
+            منتجات مميزة
+          </h2>
+          <p
+            class="section-desc"
+            data-ar="اختر من بين أفضل المنتجات الصحية المتوفرة لدينا"
+            data-en="Choose from the best health products available with us"
+          >
+            اختر من بين أفضل المنتجات الصحية المتوفرة لدينا
+          </p>
+        </div>
+        <div class="products__grid">
+          <div class="product-card">
+            <div class="product-card__img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80"
+                alt="Vitamin C"
+                loading="lazy"
+              /><span
+                class="product-card__badge"
+                data-ar="الأكثر مبيعاً"
+                data-en="Best Seller"
+                >الأكثر مبيعاً</span
+              >
+            </div>
+            <div class="product-card__body">
+              <h3 data-ar="فيتامين C 1000mg" data-en="Vitamin C 1000mg">
+                فيتامين C 1000mg
+              </h3>
+              <p
+                data-ar="لتقوية المناعة والحماية من نزلات البرد"
+                data-en="Boost immunity and protect against colds"
+              >
+                لتقوية المناعة والحماية من نزلات البرد
+              </p>
+              <a
+                href="https://wa.me/966544013609?text=أريد طلب: فيتامين C 1000mg"
+                target="_blank"
+                class="btn btn--whatsapp btn--sm"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                  alt="WA"
+                /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+              >
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card__img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80"
+                alt="Omega 3"
+                loading="lazy"
+              />
+            </div>
+            <div class="product-card__body">
+              <h3 data-ar="أوميجا 3 الطبيعي" data-en="Natural Omega 3">
+                أوميجا 3 الطبيعي
+              </h3>
+              <p
+                data-ar="لصحة القلب والأوعية الدموية"
+                data-en="For heart and cardiovascular health"
+              >
+                لصحة القلب والأوعية الدموية
+              </p>
+              <a
+                href="https://wa.me/966544013609?text=أريد طلب: أوميجا 3"
+                target="_blank"
+                class="btn btn--whatsapp btn--sm"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                  alt="WA"
+                /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+              >
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card__img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?w=400&q=80"
+                alt="Cream"
+                loading="lazy"
+              />
+            </div>
+            <div class="product-card__body">
+              <h3 data-ar="كريم ترطيب للبشرة" data-en="Skin Moisturizing Cream">
+                كريم ترطيب للبشرة
+              </h3>
+              <p
+                data-ar="ترطيب عميق يدوم طوال اليوم"
+                data-en="Deep moisturizing that lasts all day"
+              >
+                ترطيب عميق يدوم طوال اليوم
+              </p>
+              <a
+                href="https://wa.me/966544013609?text=أريد طلب: كريم ترطيب"
+                target="_blank"
+                class="btn btn--whatsapp btn--sm"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                  alt="WA"
+                /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+              >
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card__img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1550572017-edd951b55104?w=400&q=80"
+                alt="BP Monitor"
+                loading="lazy"
+              />
+            </div>
+            <div class="product-card__body">
+              <h3 data-ar="جهاز قياس ضغط الدم" data-en="Blood Pressure Monitor">
+                جهاز قياس ضغط الدم
+              </h3>
+              <p
+                data-ar="دقيق وسهل الاستخدام للمنزل"
+                data-en="Accurate and easy to use at home"
+              >
+                دقيق وسهل الاستخدام للمنزل
+              </p>
+              <a
+                href="https://wa.me/966544013609?text=أريد طلب: جهاز ضغط"
+                target="_blank"
+                class="btn btn--whatsapp btn--sm"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                  alt="WA"
+                /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-3">
+          <a
+            href="#products"
+            class="btn btn--outline"
+            data-ar="عرض جميع المنتجات"
+            data-en="View All Products"
+            >عرض جميع المنتجات</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Prescription Section -->
+    <section class="prescription section" id="prescription">
+      <div class="container prescription__inner">
+        <div class="prescription__text">
+          <p class="section-label" data-ar="سهل وسريع" data-en="Easy & Fast">
+            سهل وسريع
+          </p>
+          <h2
+            class="section-title"
+            data-ar="ارفع الروشتة"
+            data-en="Upload Your Prescription"
+          >
+            ارفع الروشتة
+          </h2>
+          <p
+            class="section-desc"
+            data-ar="ارفع صورة الروشتة الطبية وسيتواصل معك فريقنا في أسرع وقت."
+            data-en="Upload a photo of your prescription and our team will contact you ASAP."
+          >
+            ارفع صورة الروشتة الطبية وسيتواصل معك فريقنا في أسرع وقت.
+          </p>
+          <ul class="prescription__steps">
+            <li>
+              <span>1</span
+              ><span
+                data-ar="ارفع صورة الروشتة"
+                data-en="Upload prescription photo"
+                >ارفع صورة الروشتة</span
+              >
+            </li>
+            <li>
+              <span>2</span
+              ><span data-ar="يراجعها الصيدلاني" data-en="Pharmacist reviews it"
+                >يراجعها الصيدلاني</span
+              >
+            </li>
+            <li>
+              <span>3</span
+              ><span
+                data-ar="يتم التوصيل لباب منزلك"
+                data-en="Delivered to your door"
+                >يتم التوصيل لباب منزلك</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="prescription__upload-box">
+          <!-- ============================================================
+               قسم رفع الروشتة – Upload Prescription Section
+               يدعم: JPG / PNG / HEIC
+               يعرض معاينة للصورة بعد الاختيار
+          ============================================================ -->
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-area__icon" id="uploadIcon">📋</div>
+            <p
+              class="upload-area__title"
+              id="uploadTitle"
+              data-ar="اسحب وأفلت الروشتة هنا"
+              data-en="Drag & Drop Prescription Here"
+            >
+              اسحب وأفلت الروشتة هنا
+            </p>
+            <p class="upload-area__sub" data-ar="أو" data-en="or">أو</p>
+
+            <!-- زر اختيار الصورة – مرتبط بـ input مخفي -->
+            <button
+              type="button"
+              class="btn btn--accent"
+              id="chooseImgBtn"
+              onclick="document.getElementById('prescriptionFile').click()"
+            >
+              <span data-ar="اختر صورة" data-en="Choose Image">اختر صورة</span>
+            </button>
+
+            <!-- input مخفي – يقبل JPG / PNG / HEIC فقط -->
+            <input
+              type="file"
+              id="prescriptionFile"
+              accept=".jpg,.jpeg,.png,.heic,image/jpeg,image/png,image/heic"
+              style="display: none"
+              onchange="handleFileSelect(this)"
+            />
+
+            <!-- منطقة معاينة الصورة – تظهر بعد الاختيار -->
+            <div id="previewContainer" style="display:none; margin-top: 14px;">
+              <img
+                id="previewImg"
+                src=""
+                alt="معاينة الروشتة"
+                style="
+                  max-width: 100%;
+                  max-height: 220px;
+                  border-radius: 10px;
+                  border: 2px solid var(--accent);
+                  object-fit: contain;
+                  display: block;
+                  margin: 0 auto;
+                "
+              />
+              <p id="previewFileName" style="
+                font-size: 0.78rem;
+                color: rgba(255,255,255,0.6);
+                margin-top: 8px;
+                text-align: center;
+              "></p>
+            </div>
+
+            <p class="upload-area__note">
+              PNG, JPG, HEIC –
+              <span data-ar="حجم أقصى 5MB" data-en="Max 5MB">حجم أقصى 5MB</span>
+            </p>
+          </div>
+
+          <!-- ============================================================
+               زر إرسال عبر واتساب – WhatsApp Send Button (Prescription)
+               يفتح واتساب مع رسالة جاهزة + تنبيه بإرفاق الصورة
+          ============================================================ -->
+          <button
+            type="button"
+            class="btn btn--whatsapp btn--lg"
+            id="sendPrescriptionBtn"
+            style="width: 100%; justify-content: center; margin-top: 1rem"
+            onclick="sendPrescriptionWhatsApp()"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+              alt="WA"
+            />
+            <span
+              data-ar="إرسال عبر واتساب"
+              data-en="Send via WhatsApp"
+              >إرسال عبر واتساب</span
+            >
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-us section section--gray" id="why">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label" data-ar="ميزاتنا" data-en="Our Advantages">
+            ميزاتنا
+          </p>
+          <h2
+            class="section-title"
+            data-ar="لماذا تختار الدواء المثالية؟"
+            data-en="Why Choose Al-Dawa Al-Mithaliya?"
+          >
+            لماذا تختار الدواء المثالية؟
+          </h2>
+        </div>
+        <div class="why-us__grid">
+          <div class="why-card">
+            <div class="why-card__num">01</div>
+            <div class="why-card__icon">⚡</div>
+            <h3 data-ar="سرعة التوصيل" data-en="Fast Delivery">سرعة التوصيل</h3>
+            <p
+              data-ar="نوصل طلبك في أقل من ساعتين داخل نطاق الخدمة"
+              data-en="We deliver in less than two hours within the service area"
+            >
+              نوصل طلبك في أقل من ساعتين داخل نطاق الخدمة
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-card__num">02</div>
+            <div class="why-card__icon">✅</div>
+            <h3 data-ar="منتجات أصلية 100%" data-en="100% Authentic">
+              منتجات أصلية 100%
+            </h3>
+            <p
+              data-ar="جميع منتجاتنا أصلية ومرخصة من الجهات المختصة"
+              data-en="All our products are original and officially licensed"
+            >
+              جميع منتجاتنا أصلية ومرخصة من الجهات المختصة
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-card__num">03</div>
+            <div class="why-card__icon">🕐</div>
+            <h3 data-ar="خدمة 24 ساعة" data-en="24/7 Service">خدمة 24 ساعة</h3>
+            <p
+              data-ar="متاحون على مدار اليوم والأسبوع بلا انقطاع"
+              data-en="Available around the clock without interruption"
+            >
+              متاحون على مدار اليوم والأسبوع بلا انقطاع
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-card__num">04</div>
+            <div class="why-card__icon">🏪</div>
+            <h3 data-ar="6 فروع في خدمتك" data-en="6 Branches for You">
+              6 فروع في خدمتك
+            </h3>
+            <p
+              data-ar="فروع متعددة في أفضل المواقع لتكون دائماً قريباً منك"
+              data-en="Multiple branches at prime locations, always close to you"
+            >
+              فروع متعددة في أفضل المواقع لتكون دائماً قريباً منك
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Products Section with Tabs -->
+    <section class="all-products section" id="products">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label" data-ar="كتالوجنا" data-en="Our Catalog">
+            كتالوجنا
+          </p>
+          <h2
+            class="section-title"
+            data-ar="جميع المنتجات"
+            data-en="All Products"
+          >
+            جميع المنتجات
+          </h2>
+          <p
+            class="section-desc"
+            data-ar="اختر الفئة وتصفح منتجاتنا"
+            data-en="Choose a category and browse our products"
+          >
+            اختر الفئة وتصفح منتجاتنا
+          </p>
+        </div>
+        <div class="tabs">
+          <input
+            type="radio"
+            name="tab"
+            id="tab-drugs"
+            class="tab-input"
+            checked
+          />
+          <input
+            type="radio"
+            name="tab"
+            id="tab-supplements"
+            class="tab-input"
+          />
+          <input type="radio" name="tab" id="tab-skin" class="tab-input" />
+          <input type="radio" name="tab" id="tab-medical" class="tab-input" />
+          <div class="tabs__labels">
+            <label for="tab-drugs" data-ar="💊 أدوية" data-en="💊 Medicines"
+              >💊 أدوية</label
+            >
+            <label
+              for="tab-supplements"
+              data-ar="🌿 مكملات"
+              data-en="🌿 Supplements"
+              >🌿 مكملات</label
+            >
+            <label
+              for="tab-skin"
+              data-ar="✨ عناية بالبشرة"
+              data-en="✨ Skincare"
+              >✨ عناية بالبشرة</label
+            >
+            <label
+              for="tab-medical"
+              data-ar="🩺 مستلزمات طبية"
+              data-en="🩺 Medical Supplies"
+              >🩺 مستلزمات طبية</label
+            >
+          </div>
+          <div class="tab-content" id="content-drugs">
+            <div class="products__grid">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3 data-ar="باراسيتامول 500mg" data-en="Paracetamol 500mg">
+                    باراسيتامول 500mg
+                  </h3>
+                  <p
+                    data-ar="مسكن للآلام وخافض للحرارة"
+                    data-en="Pain reliever and fever reducer"
+                  >
+                    مسكن للآلام وخافض للحرارة
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1550572017-edd951b55104?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3 data-ar="أموكسيسيلين 250mg" data-en="Amoxicillin 250mg">
+                    أموكسيسيلين 250mg
+                  </h3>
+                  <p
+                    data-ar="مضاد حيوي واسع الطيف"
+                    data-en="Broad-spectrum antibiotic"
+                  >
+                    مضاد حيوي واسع الطيف
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3 data-ar="ميتفورمين 500mg" data-en="Metformin 500mg">
+                    ميتفورمين 500mg
+                  </h3>
+                  <p
+                    data-ar="لتنظيم مستوى السكر"
+                    data-en="For regulating blood sugar"
+                  >
+                    لتنظيم مستوى السكر
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="content-supplements">
+            <div class="products__grid">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1616671276441-2f2c277b8bf6?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3 data-ar="زنك 50mg" data-en="Zinc 50mg">زنك 50mg</h3>
+                  <p
+                    data-ar="لتقوية المناعة وصحة الجلد"
+                    data-en="Immunity and skin health"
+                  >
+                    لتقوية المناعة وصحة الجلد
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3 data-ar="بروتين واي" data-en="Whey Protein">
+                    بروتين واي
+                  </h3>
+                  <p
+                    data-ar="لبناء العضلات والتعافي"
+                    data-en="Muscle building and recovery"
+                  >
+                    لبناء العضلات والتعافي
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3 data-ar="مغنيسيوم 400mg" data-en="Magnesium 400mg">
+                    مغنيسيوم 400mg
+                  </h3>
+                  <p
+                    data-ar="لصحة الأعصاب والعضلات"
+                    data-en="Nerve and muscle health"
+                  >
+                    لصحة الأعصاب والعضلات
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="content-skin">
+            <div class="products__grid">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3 data-ar="واقي شمس SPF50" data-en="Sunscreen SPF50">
+                    واقي شمس SPF50
+                  </h3>
+                  <p
+                    data-ar="حماية فائقة من الأشعة"
+                    data-en="Superior UV protection"
+                  >
+                    حماية فائقة من الأشعة
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3 data-ar="سيروم فيتامين C" data-en="Vitamin C Serum">
+                    سيروم فيتامين C
+                  </h3>
+                  <p
+                    data-ar="للتفتيح ومقاومة الشيخوخة"
+                    data-en="Brightening and anti-aging"
+                  >
+                    للتفتيح ومقاومة الشيخوخة
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3 data-ar="غسول الوجه المنقي" data-en="Purifying Face Wash">
+                    غسول الوجه المنقي
+                  </h3>
+                  <p
+                    data-ar="تنظيف عميق دون تجفيف"
+                    data-en="Deep cleansing without drying"
+                  >
+                    تنظيف عميق دون تجفيف
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="content-medical">
+            <div class="products__grid">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3 data-ar="جهاز قياس السكر" data-en="Glucose Meter">
+                    جهاز قياس السكر
+                  </h3>
+                  <p
+                    data-ar="دقيق وسهل مع شرائط"
+                    data-en="Accurate with test strips"
+                  >
+                    دقيق وسهل مع شرائط
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1550572017-edd951b55104?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3 data-ar="كمامات طبية N95" data-en="N95 Medical Masks">
+                    كمامات طبية N95
+                  </h3>
+                  <p
+                    data-ar="حماية عالية من الجراثيم"
+                    data-en="High germ protection"
+                  >
+                    حماية عالية من الجراثيم
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=400&q=80"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <h3
+                    data-ar="قفازات طبية لاتكس"
+                    data-en="Latex Medical Gloves"
+                  >
+                    قفازات طبية لاتكس
+                  </h3>
+                  <p
+                    data-ar="معقمة وعالية الجودة"
+                    data-en="Sterile and high quality"
+                  >
+                    معقمة وعالية الجودة
+                  </p>
+                  <a
+                    href="https://wa.me/966544013609"
+                    target="_blank"
+                    class="btn btn--whatsapp btn--sm"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                      alt=""
+                      style="width: 14px"
+                    /><span data-ar="اطلب" data-en="Order">اطلب</span></a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section section--gray" id="about">
+      <div class="container about__inner">
+        <div class="about__image">
+          <img
+            src="https://i.postimg.cc/K87mbmyc/2932531e-2b83-4ae5-9ac0-a55d7963777a.jpg" alt="
+            alt="واجهة الدواء المثالية"
+          />
+          <div class="about__badge">
+            <strong>+7</strong
+            ><span data-ar="سنوات خبرة" data-en="Years Experience"
+              >سنوات خبرة</span
+            >
+          </div>
+        </div>
+        <div class="about__content">
+          <p class="section-label" data-ar="من نحن" data-en="About Us">
+            من نحن
+          </p>
+          <h2
+            class="section-title"
+            data-ar="مجموعة الدواء المثالية<br/>شريكك الصحي الموثوق"
+            data-en="Al-Dawa Al-Mithaliya Group<br/>Your Trusted Health Partner"
+          >
+            مجموعة الدواء المثالية<br />شريكك الصحي الموثوق
+          </h2>
+          <p
+            data-ar="مجموعة الدواء المثالية هي إحدى أبرز مجموعات الصيدليات في المنطقة، تأسست بهدف تقديم خدمات صيدلانية متكاملة تجمع بين الجودة والسرعة والثقة. نؤمن بأن الصحة حق للجميع، ونسعى لتوفير أفضل الأدوية بأسعار مناسبة."
+            data-en="Al-Dawa Al-Mithaliya Group is one of the most prominent pharmacy groups in the region, founded to provide integrated pharmaceutical services combining quality, speed, and trust."
+          >
+            مجموعة الدواء المثالية هي إحدى أبرز مجموعات الصيدليات في المنطقة،
+            تأسست بهدف تقديم خدمات صيدلانية متكاملة تجمع بين الجودة والسرعة
+            والثقة. نؤمن بأن الصحة حق للجميع، ونسعى لتوفير أفضل الأدوية بأسعار
+            مناسبة.
+          </p>
+          <p
+            data-ar="يعمل في فروعنا الستة فريق من الصيادلة المتخصصين الحاصلين على أعلى المؤهلات، مع الالتزام التام بمعايير الجودة والأمان في صرف الأدوية وتقديم الاستشارات الصحية."
+            data-en="Our six branches employ specialized pharmacists with the highest qualifications, committed to quality and safety standards in dispensing medicines and providing health consultations."
+          >
+            يعمل في فروعنا الستة فريق من الصيادلة المتخصصين الحاصلين على أعلى
+            المؤهلات، مع الالتزام التام بمعايير الجودة والأمان في صرف الأدوية
+            وتقديم الاستشارات الصحية.
+          </p>
+          <div class="about__values">
+            <div class="value-item">
+              <span class="value-item__icon">🎯</span>
+              <div>
+                <strong data-ar="رسالتنا" data-en="Our Mission">رسالتنا</strong>
+                <p
+                  data-ar="الارتقاء بمستوى الخدمة الصيدلانية وجعل الرعاية الصحية في متناول الجميع"
+                  data-en="Elevate pharmaceutical services and make healthcare accessible to everyone"
+                >
+                  الارتقاء بمستوى الخدمة الصيدلانية وجعل الرعاية الصحية في
+                  متناول الجميع
+                </p>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-item__icon">🔭</span>
+              <div>
+                <strong data-ar="رؤيتنا" data-en="Our Vision">رؤيتنا</strong>
+                <p
+                  data-ar="أن نكون المجموعة الصيدلانية الأولى والأكثر ثقة في المنطقة"
+                  data-en="To be the leading and most trusted pharmacy group in the region"
+                >
+                  أن نكون المجموعة الصيدلانية الأولى والأكثر ثقة في المنطقة
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <p
+            class="section-label"
+            data-ar="نحن هنا لك"
+            data-en="We Are Here For You"
+          >
+            نحن هنا لك
+          </p>
+          <h2 class="section-title" data-ar="تواصل معنا" data-en="Contact Us">
+            تواصل معنا
+          </h2>
+          <p
+            class="section-desc"
+            data-ar="يسعدنا دائماً الاستماع إليك والرد على استفساراتك"
+            data-en="We are happy to listen and answer your inquiries"
+          >
+            يسعدنا دائماً الاستماع إليك والرد على استفساراتك
+          </p>
+        </div>
+        <div class="contact__grid">
+          <div class="contact__info">
+            <div class="contact-item">
+              <div class="contact-item__icon">📍</div>
+              <div>
+                <strong data-ar="المقر الرئيسي" data-en="Main Branch"
+                  >المقر الرئيسي</strong
+                >
+                <p
+                  data-ar="فرع العزيزية – المملكة العربية السعودية"
+                  data-en="Al-Aziziya Branch – Saudi Arabia"
+                >
+                  فرع العزيزية – المملكة العربية السعودية
+                </p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item__icon">📞</div>
+              <div>
+                <strong data-ar="الهاتف الرئيسي" data-en="Main Phone"
+                  >الهاتف الرئيسي</strong
+                ><a href="tel:+966544581692">0544581692</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item__icon">🕐</div>
+              <div>
+                <strong data-ar="ساعات العمل" data-en="Working Hours"
+                  >ساعات العمل</strong
+                >
+                <p
+                  data-ar="24 ساعة / 7 أيام في الأسبوع"
+                  data-en="24 Hours / 7 Days a Week"
+                >
+                  24 ساعة / 7 أيام في الأسبوع
+                </p>
+              </div>
+            </div>
+            <div class="contact__cta-btns">
+              <a href="tel:+966544013609" class="btn btn--primary"
+                >📞
+                <span data-ar="اتصل بنا" data-en="Call Us">اتصل بنا</span></a
+              ><a
+                href="https://wa.me/966544013609"
+                target="_blank"
+                class="btn btn--whatsapp"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                  alt=""
+                /><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a
+              >
+            </div>
+          </div>
+          <div class="contact__form-wrap">
+            <h3 data-ar="أرسل رسالة" data-en="Send a Message">أرسل رسالة</h3>
+            <!-- ============================================================
+                 نموذج التواصل – Contact Form
+                 يمنع إعادة تحميل الصفحة ويرسل البيانات عبر واتساب
+            ============================================================ -->
+            <form class="contact-form" id="contactForm" onsubmit="sendContactWhatsApp(event)">
+              <div class="form-group">
+                <label for="name" data-ar="الاسم الكامل" data-en="Full Name"
+                  >الاسم الكامل</label
+                ><input
+                  type="text"
+                  id="name"
+                  name="name"
+                  data-placeholder-ar="أدخل اسمك"
+                  data-placeholder-en="Enter your name"
+                  placeholder="أدخل اسمك"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="phone" data-ar="رقم الهاتف" data-en="Phone Number"
+                  >رقم الهاتف</label
+                ><input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="05XXXXXXXX"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label
+                  for="branch"
+                  data-ar="الفرع المطلوب"
+                  data-en="Preferred Branch"
+                  >الفرع المطلوب</label
+                ><input
+                  type="text"
+                  id="branch"
+                  name="branch"
+                  data-placeholder-ar="مثال: فرع التميز"
+                  data-placeholder-en="e.g. Al-Tamayuz Branch"
+                  placeholder="مثال: فرع التميز"
+                />
+              </div>
+              <div class="form-group">
+                <label for="message" data-ar="الرسالة" data-en="Message"
+                  >الرسالة</label
+                ><textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  data-placeholder-ar="اكتب رسالتك هنا..."
+                  data-placeholder-en="Write your message here..."
+                  placeholder="اكتب رسالتك هنا..."
+                  required
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn btn--primary btn--lg"
+                style="width: 100%"
+              >
+                <span data-ar="إرسال الرسالة ✉️" data-en="Send Message ✉️"
+                  >إرسال الرسالة ✉️</span
+                >
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__top-bar">
+        <span
+          data-ar="🏥 مجموعة الدواء المثالية – صحتك أولويتنا | 6 فروع في خدمتك"
+          data-en="🏥 Al-Dawa Al-Mithaliya Group – Your Health is Our Priority | 6 Branches Serving You"
+          >🏥 مجموعة الدواء المثالية – صحتك أولويتنا | 6 فروع في خدمتك</span
+        >
+      </div>
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <img
+            src="https://res-console.cloudinary.com/dryw5xheh/thumbnails/transform/v1/image/upload/Y19maWxsLGhfMjAwLHdfMjAw/v1/MjA1NDhkMzYtY2I0MS00NjI5LWIxZDAtN2Y2ZmE3NGEwN2MzX3VibnJ2Ng==/template_primary"
+            alt="الدواء المثالية"
+            class="footer__logo-img"
+          />
+          <p
+            data-ar="مجموعة صيدليات الدواء المثالية – نوفر أفضل الخدمات الصيدلانية على مدار 24 ساعة في 6 فروع."
+            data-en="Al-Dawa Al-Mithaliya Pharmacy Group – providing the best pharmaceutical services 24/7 across 6 branches."
+          >
+            مجموعة صيدليات الدواء المثالية – نوفر أفضل الخدمات الصيدلانية على
+            مدار 24 ساعة في 6 فروع.
+          </p>
+        </div>
+        <div class="footer__links">
+          <h4 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4>
+          <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a
+          ><a href="#branches" data-ar="فروعنا" data-en="Branches">فروعنا</a
+          ><a href="#products" data-ar="المنتجات" data-en="Products">المنتجات</a
+          ><a
+            href="#prescription"
+            data-ar="ارفع الروشتة"
+            data-en="Upload Prescription"
+            >ارفع الروشتة</a
+          ><a href="#about" data-ar="من نحن" data-en="About Us">من نحن</a
+          ><a href="#contact" data-ar="تواصل معنا" data-en="Contact"
+            >تواصل معنا</a
+          >
+        </div>
+        <div class="footer__services">
+          <h4 data-ar="خدماتنا" data-en="Services">خدماتنا</h4>
+          <a href="#" data-ar="صرف الروشتات" data-en="Prescription Dispensing"
+            >صرف الروشتات</a
+          ><a href="#" data-ar="توصيل للمنازل" data-en="Home Delivery"
+            >توصيل للمنازل</a
+          ><a href="#" data-ar="قياس ضغط وسكر" data-en="BP & Sugar Testing"
+            >قياس ضغط وسكر</a
+          ><a href="#" data-ar="استشارة صيدلي" data-en="Pharmacist Consultation"
+            >استشارة صيدلي</a
+          >
+        </div>
+        <div class="footer__contact">
+          <h4 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h4>
+          <a href="tel:+966544013609">📞 0544013609</a
+          ><a href="tel:+966564337279">📞 0564337279</a
+          ><a href="tel:+966544014808">📞 0544014808</a
+          ><a
+            href="https://wa.me/966544013609"
+            target="_blank"
+            data-ar="💬 واتساب"
+            data-en="💬 WhatsApp"
+            >💬 واتساب</a
+          >
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p
+          data-ar="© 2025 مجموعة الدواء المثالية – جميع الحقوق محفوظة"
+          data-en="© 2025 Al-Dawa Al-Mithaliya Group – All Rights Reserved"
+        >
+          © 2025 مجموعة الدواء المثالية – جميع الحقوق محفوظة
+        </p>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      href="https://wa.me/966544013609"
+      target="_blank"
+      class="floating-whatsapp"
+      aria-label="WhatsApp"
+    >
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+        alt="WhatsApp"
+      />
+      <span
+        class="floating-whatsapp__tooltip"
+        data-ar="تواصل عبر واتساب"
+        data-en="Contact via WhatsApp"
+        >تواصل عبر واتساب</span
+      >
+    </a>
+
+    <script>
+      /* ============================================================
+         1. تبديل اللغة – Language Toggle
+      ============================================================ */
+      let currentLang = "ar";
+      function toggleLang() {
+        currentLang = currentLang === "ar" ? "en" : "ar";
+        applyLang(currentLang);
+      }
+      function applyLang(lang) {
+        const html = document.getElementById("html-root");
+        document.body.style.transition = "opacity 0.15s";
+        document.body.style.opacity = "0";
+        setTimeout(() => {
+          html.setAttribute("lang", lang);
+          html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+          document.querySelector("title").textContent =
+            document.querySelector("title").getAttribute("data-" + lang) ||
+            (lang === "ar"
+              ? "صيدلية الدواء المثالية"
+              : "Al-Dawa Al-Mithaliya Pharmacy");
+          document.querySelectorAll("[data-ar][data-en]").forEach((el) => {
+            if (el.tagName !== "INPUT" && el.tagName !== "TEXTAREA") {
+              el.innerHTML = el.getAttribute("data-" + lang);
+            }
+          });
+          document.querySelectorAll("[data-placeholder-ar]").forEach((el) => {
+            el.placeholder = el.getAttribute("data-placeholder-" + lang);
+          });
+          const globe = document.getElementById("langGlobe");
+          const label = document.getElementById("langLabel");
+          if (lang === "ar") {
+            globe.textContent = "EN";
+            label.textContent = "English";
+          } else {
+            globe.textContent = "ع";
+            label.textContent = "العربية";
+          }
+          document.body.style.opacity = "1";
+        }, 150);
+      }
+
+      /* ============================================================
+         2. رفع الروشتة – Prescription Upload Logic
+         - يعرض معاينة للصورة المختارة
+         - يدعم Drag & Drop
+      ============================================================ */
+
+      /**
+       * handleFileSelect – يُستدعى عند اختيار ملف من الجهاز
+       * @param {HTMLInputElement} input
+       */
+      function handleFileSelect(input) {
+        const file = input.files[0];
+        if (!file) return;
+        showPreview(file);
+      }
+
+      /**
+       * showPreview – يعرض معاينة الصورة داخل الصفحة
+       * @param {File} file
+       */
+      function showPreview(file) {
+        // التحقق من نوع الملف: jpg / png / heic فقط
+        const allowed = ["image/jpeg", "image/png", "image/heic", "image/heif"];
+        const ext = file.name.split(".").pop().toLowerCase();
+        const allowedExt = ["jpg", "jpeg", "png", "heic", "heif"];
+
+        if (!allowed.includes(file.type) && !allowedExt.includes(ext)) {
+          alert("❌ يُسمح فقط بصور JPG أو PNG أو HEIC");
+          return;
+        }
+
+        // قراءة الملف وعرض المعاينة
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const previewContainer = document.getElementById("previewContainer");
+          const previewImg = document.getElementById("previewImg");
+          const previewFileName = document.getElementById("previewFileName");
+          const uploadIcon = document.getElementById("uploadIcon");
+          const uploadTitle = document.getElementById("uploadTitle");
+
+          previewImg.src = e.target.result;
+          previewFileName.textContent = "📎 " + file.name;
+          previewContainer.style.display = "block";
+
+          // تغيير النص والأيقونة بعد اختيار الصورة
+          uploadIcon.textContent = "✅";
+          uploadTitle.textContent = "تم اختيار الصورة بنجاح";
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ── Drag & Drop على منطقة الرفع ──
+      (function () {
+        const area = document.getElementById("uploadArea");
+        if (!area) return;
+
+        area.addEventListener("dragover", function (e) {
+          e.preventDefault();
+          area.style.borderColor = "var(--accent)";
+          area.style.background = "rgba(255,255,255,0.18)";
+        });
+
+        area.addEventListener("dragleave", function () {
+          area.style.borderColor = "rgba(255,255,255,0.4)";
+          area.style.background = "rgba(255,255,255,0.08)";
+        });
+
+        area.addEventListener("drop", function (e) {
+          e.preventDefault();
+          area.style.borderColor = "rgba(255,255,255,0.4)";
+          area.style.background = "rgba(255,255,255,0.08)";
+          const file = e.dataTransfer.files[0];
+          if (file) {
+            // تعيين الملف في input لاستخدامه لاحقاً
+            const input = document.getElementById("prescriptionFile");
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            input.files = dt.files;
+            showPreview(file);
+          }
+        });
+      })();
+
+      /* ============================================================
+         3. إرسال الروشتة عبر واتساب – Send Prescription via WhatsApp
+         - يفتح واتساب على الرقم المحدد
+         - يرسل رسالة جاهزة
+         - يُنبّه المستخدم بإرفاق الصورة يدوياً
+      ============================================================ */
+      function sendPrescriptionWhatsApp() {
+        // رقم الواتساب المستهدف
+        const phone = "966550548147";
+
+        // الرسالة الجاهزة
+        const message =
+          "تم رفع روشتة جديدة من الموقع، برجاء مراجعتها.\n\n" +
+          "⚠️ من فضلك قم بإرفاق الصورة وإرسالها";
+
+        // فتح رابط واتساب مع الرسالة المشفرة
+        const url =
+          "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+        window.open(url, "_blank");
+      }
+
+      /* ============================================================
+         4. إرسال نموذج التواصل عبر واتساب – Contact Form via WhatsApp
+         - يمنع إعادة تحميل الصفحة (preventDefault)
+         - يتحقق من الاسم ورقم الهاتف
+         - يبني رسالة منسقة ويفتح واتساب
+      ============================================================ */
+      function sendContactWhatsApp(event) {
+        // منع الإرسال التقليدي (reload الصفحة)
+        event.preventDefault();
+
+        // جمع البيانات من الحقول
+        const name    = document.getElementById("name").value.trim();
+        const phone   = document.getElementById("phone").value.trim();
+        const branch  = document.getElementById("branch").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        // التحقق من الحقول المطلوبة
+        if (!name) {
+          alert("⚠️ الرجاء إدخال الاسم الكامل");
+          document.getElementById("name").focus();
+          return;
+        }
+        if (!phone) {
+          alert("⚠️ الرجاء إدخال رقم الهاتف");
+          document.getElementById("phone").focus();
+          return;
+        }
+
+        // بناء الرسالة المنسقة
+        const waMessage =
+          "طلب جديد من الموقع:\n" +
+          "الاسم: " + name + "\n" +
+          "رقم الهاتف: " + phone + "\n" +
+          (branch  ? "الفرع: "   + branch  + "\n" : "") +
+          (message ? "الرسالة: " + message + "\n" : "");
+
+        // رقم الواتساب المستهدف
+        const waPhone = "966550548147";
+
+        // فتح واتساب مع الرسالة
+        const url =
+          "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(waMessage);
+        window.open(url, "_blank");
+
+        // إعادة تعيين النموذج بعد الإرسال
+        document.getElementById("contactForm").reset();
+      }
+    </script>
+  </body>
+</html>
